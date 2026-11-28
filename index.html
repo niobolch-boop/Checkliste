@@ -8,7 +8,7 @@
   :root {
     --bg: #f4f6fb; --card: #ffffff; --accent: #6c5ce7; --accent-soft: #ede9ff;
     --text: #2d3436; --muted: #8a94a6; --done: #b2bec3; --danger: #e17055;
-    --shadow: 0 10px 30px rgba(45, 52, 54, 0.08);
+    --green: #00b894; --shadow: 0 10px 30px rgba(45, 52, 54, 0.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -16,7 +16,7 @@
     background: var(--bg); color: var(--text);
     min-height: 100vh; padding: 40px 16px;
   }
-  .container { max-width: 640px; margin: 0 auto; }
+  .container { max-width: 680px; margin: 0 auto; }
   header { text-align: center; margin-bottom: 28px; }
   h1 { font-size: 2rem; margin-bottom: 6px; }
   .subtitle { color: var(--muted); font-size: 0.95rem; }
@@ -59,7 +59,7 @@
     padding: 12px 10px; border-bottom: 1px solid #f0f2f7;
   }
   li:last-child { border-bottom: none; }
-  .row { display: flex; align-items: center; gap: 12px; }
+  .row { display: flex; align-items: center; gap: 8px; }
   li.done .label { text-decoration: line-through; color: var(--done); }
   .check {
     appearance: none; width: 22px; height: 22px;
@@ -73,13 +73,23 @@
     border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
   }
   .label { flex: 1; font-size: 1rem; word-break: break-word; }
-  .btn-note { background: none; color: var(--muted); font-size: 1.05rem; padding: 4px 8px; border-radius: 8px; }
-  .btn-note:hover { color: var(--accent); background: var(--accent-soft); }
-  li.has-note .btn-note { color: var(--accent); }
+  .price-tag {
+    flex-shrink: 0; background: #e6f9f4; color: var(--green);
+    font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .btn-note, .btn-shop {
+    background: none; color: var(--muted); font-size: 1.05rem;
+    padding: 4px 8px; border-radius: 8px;
+  }
+  .btn-note:hover, .btn-shop:hover { color: var(--accent); background: var(--accent-soft); }
+  li.has-note .btn-note, li.has-price .btn-shop { color: var(--accent); }
   .btn-delete { background: none; color: var(--muted); font-size: 1.15rem; padding: 4px 8px; border-radius: 8px; }
   .btn-delete:hover { color: var(--danger); background: #fdecea; }
-  .note-area { display: none; padding: 10px 0 2px 34px; }
+  .note-area, .price-area { display: none; }
   li.show-note .note-area { display: block; }
+  li.show-price .price-area { display: block; }
+  .note-area { padding: 10px 0 2px 34px; }
   textarea.note {
     width: 100%; min-height: 70px; resize: vertical;
     padding: 10px 12px; border: 2px solid #e6e9f2; border-radius: 10px;
@@ -93,10 +103,58 @@
     white-space: pre-wrap; word-break: break-word;
   }
   li.has-note:not(.show-note) .note-preview { display: block; }
+  .price-area {
+    margin: 10px 0 2px 34px;
+    background: #fafbfe; border: 1px solid #eef0f5; border-radius: 12px; padding: 12px;
+  }
+  .price-area-title {
+    font-size: 0.8rem; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;
+  }
+  .offer {
+    background: #fff; border: 1px solid #e6e9f2; border-radius: 10px;
+    padding: 10px; margin-bottom: 8px;
+  }
+  .offer-fields { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .offer input {
+    padding: 8px 10px; border: 2px solid #e6e9f2; border-radius: 8px;
+    font-size: 0.85rem; outline: none; transition: border-color 0.2s; min-width: 0;
+  }
+  .offer input:focus { border-color: var(--accent); }
+  .offer .shop { flex: 2 1 130px; }
+  .offer .url { flex: 3 1 160px; }
+  .offer .price, .offer .offr { flex: 1 1 85px; text-align: right; }
+  .offer-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .offer-eff { font-size: 0.82rem; color: var(--muted); }
+  .offer-eff .eff { color: var(--green); font-weight: 700; }
+  .offer-eff s { color: var(--done); }
+  .btn-offer-del {
+    background: none; color: var(--muted); font-size: 0.9rem; padding: 2px 8px; border-radius: 6px;
+  }
+  .btn-offer-del:hover { color: var(--danger); background: #fdecea; }
+  .btn-offer-add {
+    background: none; color: var(--accent); font-size: 0.85rem;
+    padding: 6px 10px; border: 2px dashed var(--accent-soft); width: 100%;
+  }
+  .btn-offer-add:hover { background: var(--accent-soft); }
+  .offer-link {
+    font-size: 0.8rem; color: var(--accent); text-decoration: none; font-weight: 600;
+  }
+  .offer-link:hover { text-decoration: underline; }
   .empty { text-align: center; color: var(--muted); padding: 18px 0; font-size: 0.95rem; }
   .actions-row { display: flex; justify-content: flex-end; margin-top: 10px; }
   .btn-clear { background: none; color: var(--muted); font-size: 0.85rem; padding: 6px 10px; }
   .btn-clear:hover { color: var(--danger); }
+  .total-card {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 1.05rem; font-weight: 700;
+  }
+  .total-row .val { color: var(--green); }
+  .total-hint { font-size: 0.8rem; color: var(--muted); }
+  .total-savings { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
   footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 10px; }
 </style>
 </head>
@@ -104,7 +162,7 @@
 <div class="container">
   <header>
     <h1>✅ Meine Checkliste</h1>
-    <p class="subtitle">Trage deine Pläne ein, hake sie ab und füge Notizen hinzu – alles wird automatisch gespeichert.</p>
+    <p class="subtitle">Pläne eintragen, abhaken, Notizen schreiben, Preise und Angebote vergleichen – alles wird automatisch gespeichert.</p>
   </header>
 
   <section class="card">
@@ -127,7 +185,16 @@
     </div>
   </section>
 
-  <footer>Deine Einträge und Notizen bleiben im Browser gespeichert (localStorage).</footer>
+  <section class="card total-card" id="totalCard" style="display:none">
+    <div class="total-row">
+      <span>💰 Gesamt (beste Angebote)</span>
+      <span class="val" id="totalVal">0,00 €</span>
+    </div>
+    <div class="total-savings" id="totalSavings"></div>
+    <p class="total-hint" id="totalHint"></p>
+  </section>
+
+  <footer>Einträge, Notizen und Angebote bleiben im Browser gespeichert (localStorage).</footer>
 </div>
 
 <script>
@@ -136,11 +203,67 @@
   const emptyMsg = document.getElementById("emptyMsg");
   const progressPill = document.getElementById("progressPill");
   const progressFill = document.getElementById("progressFill");
+  const totalCard = document.getElementById("totalCard");
+  const totalVal = document.getElementById("totalVal");
+  const totalHint = document.getElementById("totalHint");
+  const totalSavings = document.getElementById("totalSavings");
 
   let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
-    .map(item => ({ note: "", ...item }));
+    .map(item => ({ note: "", noteOpen: false, offers: [], ...item,
+      offers: (item.offers || []).map(o => ({ shop: "", url: "", price: "", offr: "", ...o })) }));
 
   function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+
+  function parsePrice(v) {
+    const n = parseFloat(String(v ?? "").replace(",", ".").replace(/[^\d.]/g, ""));
+    return isFinite(n) && n >= 0 ? n : null;
+  }
+
+  function fmt(n) { return n.toFixed(2).replace(".", ",") + " €"; }
+
+  function effective(offer) {
+    const offr = parsePrice(offer.offr);
+    if (offr !== null) return { eff: offr, base: parsePrice(offer.price) };
+    const price = parsePrice(offer.price);
+    return price !== null ? { eff: price, base: null } : null;
+  }
+
+  function bestOf(item) {
+    const effs = (item.offers || []).map(effective).filter(Boolean);
+    return effs.length ? effs.reduce((a, b) => (b.eff < a.eff ? b : a)) : null;
+  }
+
+  function safeUrl(u) {
+    const s = String(u || "").trim();
+    if (!s) return null;
+    return /^https?:\/\//i.test(s) ? s : "https://" + s;
+  }
+
+  function updateTotals() {
+    const priced = items.map(bestOf).filter(Boolean);
+    const sum = priced.reduce((a, b) => a + b.eff, 0);
+    const baseSum = priced.reduce((a, b) => a + (b.base ?? b.eff), 0);
+    totalCard.style.display = priced.length ? "flex" : "none";
+    totalVal.textContent = fmt(sum);
+    totalHint.textContent = `${priced.length} von ${items.length} Positionen eingerechnet (jeweils das günstigste Angebot)`;
+    const savings = baseSum - sum;
+    totalSavings.textContent = savings > 0.004
+      ? `Du sparst ${fmt(savings)} durch die Angebote 🎉` : "";
+  }
+
+  function updateItemMeta(li, item) {
+    const best = bestOf(item);
+    const tag = li.querySelector(".price-tag");
+    li.classList.toggle("has-note", !!item.note);
+    li.classList.toggle("has-price", (item.offers || []).some(o => effective(o)));
+    if (best) {
+      tag.style.display = "";
+      tag.textContent = "ab " + fmt(best.eff);
+    } else {
+      tag.style.display = "none";
+    }
+    updateTotals();
+  }
 
   function render() {
     list.innerHTML = "";
@@ -149,6 +272,7 @@
       if (item.done) li.classList.add("done");
       if (item.note) li.classList.add("has-note");
       if (item.noteOpen) li.classList.add("show-note");
+      if (item.offersOpen) li.classList.add("show-price");
 
       const row = document.createElement("div");
       row.className = "row";
@@ -166,6 +290,9 @@
       label.className = "label";
       label.textContent = item.text;
 
+      const priceTag = document.createElement("span");
+      priceTag.className = "price-tag";
+
       const noteBtn = document.createElement("button");
       noteBtn.className = "btn-note";
       noteBtn.textContent = "📝";
@@ -177,6 +304,15 @@
         if (area) area.focus();
       });
 
+      const shopBtn = document.createElement("button");
+      shopBtn.className = "btn-shop";
+      shopBtn.textContent = "🛒";
+      shopBtn.title = "Preise & Angebote";
+      shopBtn.addEventListener("click", () => {
+        items[index].offersOpen = !items[index].offersOpen;
+        save(); render();
+      });
+
       const del = document.createElement("button");
       del.className = "btn-delete";
       del.textContent = "✕";
@@ -186,7 +322,7 @@
         save(); render();
       });
 
-      row.append(checkbox, label, noteBtn, del);
+      row.append(checkbox, label, priceTag, noteBtn, shopBtn, del);
 
       const noteArea = document.createElement("div");
       noteArea.className = "note-area";
@@ -197,9 +333,8 @@
       textarea.value = item.note;
       textarea.addEventListener("input", () => {
         items[index].note = textarea.value;
-        li.classList.toggle("has-note", !!textarea.value);
         preview.textContent = textarea.value;
-        noteBtn.title = textarea.value ? "Notiz anzeigen/verbergen" : "Notiz hinzufügen";
+        updateItemMeta(li, items[index]);
         save();
       });
 
@@ -208,14 +343,111 @@
       preview.textContent = item.note;
 
       noteArea.append(textarea);
-      li.append(row, noteArea, preview);
+
+      const priceArea = document.createElement("div");
+      priceArea.className = "price-area";
+
+      const priceTitle = document.createElement("div");
+      priceTitle.className = "price-area-title";
+      priceTitle.textContent = "Preise & Angebote";
+      priceArea.append(priceTitle);
+
+      (item.offers || []).forEach((offer, oIndex) => {
+        const box = document.createElement("div");
+        box.className = "offer";
+
+        const fields = document.createElement("div");
+        fields.className = "offer-fields";
+
+        const mkInput = (cls, ph, key) => {
+          const inp = document.createElement("input");
+          inp.className = cls;
+          inp.placeholder = ph;
+          inp.value = offer[key] ?? "";
+          inp.addEventListener("input", () => {
+            items[index].offers[oIndex][key] = inp.value;
+            refreshEff(); updateItemMeta(li, items[index]); save();
+          });
+          return inp;
+        };
+
+        const shopIn = mkInput("shop", "Anbieter (z. B. Amazon)", "shop");
+        const urlIn = mkInput("url", "Website (z. B. amazon.de/dp/…)", "url");
+        const priceIn = mkInput("price", "Preis €", "price");
+        const offrIn = mkInput("offr", "Angebot €", "offr");
+        fields.append(shopIn, urlIn, priceIn, offrIn);
+
+        const foot = document.createElement("div");
+        foot.className = "offer-foot";
+
+        const effSpan = document.createElement("span");
+        effSpan.className = "offer-eff";
+
+        const refreshEff = () => {
+          effSpan.innerHTML = "";
+          const e = effective(items[index].offers[oIndex]);
+          if (!e) { effSpan.textContent = "Preis eingeben …"; return; }
+          effSpan.append("Preis mit Angebot: ");
+          if (e.base !== null && e.base > e.eff) {
+            const s = document.createElement("s");
+            s.textContent = fmt(e.base) + " ";
+            effSpan.append(s);
+          }
+          const b = document.createElement("b");
+          b.className = "eff";
+          b.textContent = fmt(e.eff);
+          effSpan.append(b);
+        };
+
+        const link = document.createElement("a");
+        link.className = "offer-link";
+        link.target = "_blank";
+        link.rel = "noopener";
+        const setLink = () => {
+          const u = safeUrl(items[index].offers[oIndex].url);
+          if (u) { link.href = u; link.textContent = "🔗 Website öffnen"; link.style.display = ""; }
+          else { link.removeAttribute("href"); link.style.display = "none"; }
+        };
+        setLink();
+        urlIn.addEventListener("input", () => { setLink(); });
+
+        const delOffer = document.createElement("button");
+        delOffer.className = "btn-offer-del";
+        delOffer.textContent = "✕ Angebot löschen";
+        delOffer.addEventListener("click", () => {
+          items[index].offers.splice(oIndex, 1);
+          save(); render();
+        });
+
+        foot.append(effSpan, link, delOffer);
+        box.append(fields, foot);
+        priceArea.append(box);
+        refreshEff();
+      });
+
+      const addOffer = document.createElement("button");
+      addOffer.type = "button";
+      addOffer.className = "btn-offer-add";
+      addOffer.textContent = "+ Angebot hinzufügen";
+      addOffer.addEventListener("click", () => {
+        items[index].offers.push({ shop: "", url: "", price: "", offr: "" });
+        items[index].offersOpen = true;
+        save(); render();
+        const inputs = list.children[index].querySelectorAll(".offer:last-of-type input");
+        if (inputs.length) inputs[0].focus();
+      });
+      priceArea.append(addOffer);
+
+      li.append(row, noteArea, preview, priceArea);
       list.appendChild(li);
+      updateItemMeta(li, item);
     });
 
     emptyMsg.style.display = items.length ? "none" : "block";
     const doneCount = items.filter(i => i.done).length;
     progressPill.textContent = `${doneCount} / ${items.length} erledigt`;
     progressFill.style.width = items.length ? `${(doneCount / items.length) * 100}%` : "0%";
+    updateTotals();
   }
 
   document.getElementById("addForm").addEventListener("submit", e => {
@@ -223,7 +455,7 @@
     const input = document.getElementById("newItem");
     const text = input.value.trim();
     if (!text) return;
-    items.push({ text, done: false, note: "", noteOpen: false });
+    items.push({ text, done: false, note: "", noteOpen: false, offers: [], offersOpen: false });
     input.value = "";
     save(); render(); input.focus();
   });
