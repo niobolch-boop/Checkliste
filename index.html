@@ -6,67 +6,94 @@
 <title>Meine Checkliste</title>
 <style>
   :root {
-    --bg: #f4f6fb; --card: #ffffff; --accent: #6c5ce7; --accent-soft: #ede9ff;
-    --text: #2d3436; --muted: #8a94a6; --done: #b2bec3; --danger: #e17055;
-    --green: #00b894; --shadow: 0 10px 30px rgba(45, 52, 54, 0.08);
+    --text: #1e1b2e; --muted: #8a8fa3; --done: #b2bec3; --danger: #e17055;
+    --accent: #6c5ce7; --accent2: #a29bfe; --green: #00b894;
+    --card: rgba(255, 255, 255, 0.88);
+    --border: rgba(108, 92, 231, 0.14);
+    --shadow: 0 20px 50px rgba(76, 56, 176, 0.18);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Segoe UI", system-ui, sans-serif;
-    background: var(--bg); color: var(--text);
+    color: var(--text);
     min-height: 100vh; padding: 40px 16px;
+    background: linear-gradient(135deg, #6c5ce7 0%, #8e7cf3 35%, #c86dd7 70%, #f093fb 100%);
+    background-attachment: fixed;
   }
   .container { max-width: 680px; margin: 0 auto; }
   header { text-align: center; margin-bottom: 28px; }
-  h1 { font-size: 2rem; margin-bottom: 6px; }
-  .subtitle { color: var(--muted); font-size: 0.95rem; }
-  .card {
-    background: var(--card); border-radius: 16px;
-    box-shadow: var(--shadow); padding: 22px; margin-bottom: 22px;
+  h1 {
+    font-size: 2.2rem; margin-bottom: 6px; color: #fff;
+    text-shadow: 0 2px 12px rgba(40, 20, 90, 0.35);
   }
+  .subtitle { color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; }
+  .card {
+    background: var(--card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow); padding: 24px; margin-bottom: 22px;
+    animation: rise 0.45s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   .card-title {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 1.05rem; font-weight: 600; margin-bottom: 14px;
   }
   .progress-pill {
-    background: var(--accent-soft); color: var(--accent);
-    font-size: 0.8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: #fff; font-size: 0.8rem; font-weight: 700;
+    padding: 5px 14px; border-radius: 999px;
+    box-shadow: 0 4px 12px rgba(108, 92, 231, 0.35);
   }
   .progress-bar {
-    height: 8px; background: #eef0f5; border-radius: 999px;
+    height: 10px; background: #ede9ff; border-radius: 999px;
     overflow: hidden; margin-bottom: 16px;
   }
   .progress-fill {
     height: 100%; width: 0%;
-    background: linear-gradient(90deg, var(--accent), #a29bfe);
-    border-radius: 999px; transition: width 0.3s ease;
+    background: linear-gradient(90deg, var(--accent), #c86dd7, var(--accent2));
+    background-size: 200% 100%;
+    border-radius: 999px; transition: width 0.4s ease;
+    animation: shimmer 3s linear infinite;
   }
+  @keyframes shimmer { to { background-position: -200% 0; } }
   .add-form { display: flex; gap: 10px; margin-bottom: 18px; }
   input[type="text"] {
-    flex: 1; padding: 12px 14px; border: 2px solid #e6e9f2;
-    border-radius: 10px; font-size: 1rem; outline: none; transition: border-color 0.2s;
+    flex: 1; padding: 12px 14px; border: 2px solid #e8e5f8;
+    border-radius: 12px; font-size: 1rem; outline: none;
+    background: #fff; transition: border-color 0.2s, box-shadow 0.2s;
   }
-  input[type="text"]:focus { border-color: var(--accent); }
+  input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 4px #ede9ff; }
   button {
-    cursor: pointer; border: none; border-radius: 10px;
-    font-size: 1rem; font-weight: 600; transition: transform 0.1s, opacity 0.2s;
+    cursor: pointer; border: none; border-radius: 12px;
+    font-size: 1rem; font-weight: 600; transition: transform 0.1s, box-shadow 0.2s, opacity 0.2s;
   }
   button:active { transform: scale(0.97); }
-  .btn-add { background: var(--accent); color: #fff; padding: 12px 20px; }
-  .btn-add:hover { opacity: 0.9; }
+  .btn-add {
+    background: linear-gradient(90deg, var(--accent), #8e7cf3);
+    color: #fff; padding: 12px 22px;
+    box-shadow: 0 6px 16px rgba(108, 92, 231, 0.4);
+  }
+  .btn-add:hover { box-shadow: 0 8px 22px rgba(108, 92, 231, 0.55); }
   ul { list-style: none; }
   li {
-    padding: 12px 10px; border-bottom: 1px solid #f0f2f7;
+    padding: 12px 10px; border-bottom: 1px solid #f0eefb;
+    animation: rise 0.3s ease both;
   }
   li:last-child { border-bottom: none; }
   .row { display: flex; align-items: center; gap: 8px; }
   li.done .label { text-decoration: line-through; color: var(--done); }
   .check {
     appearance: none; width: 22px; height: 22px;
-    border: 2px solid #cfd6e4; border-radius: 6px; cursor: pointer;
-    flex-shrink: 0; position: relative; transition: background 0.15s, border-color 0.15s;
+    border: 2px solid #cfd6e4; border-radius: 7px; cursor: pointer;
+    flex-shrink: 0; position: relative;
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
   }
-  .check:checked { background: var(--accent); border-color: var(--accent); }
+  .check:hover { border-color: var(--accent2); box-shadow: 0 0 0 4px #ede9ff; }
+  .check:checked {
+    background: linear-gradient(135deg, var(--accent), #8e7cf3);
+    border-color: transparent; box-shadow: 0 4px 10px rgba(108, 92, 231, 0.4);
+  }
   .check:checked::after {
     content: ""; position: absolute; left: 6px; top: 2px;
     width: 5px; height: 10px; border: solid #fff;
@@ -74,17 +101,23 @@
   }
   .label { flex: 1; font-size: 1rem; word-break: break-word; }
   .price-tag {
-    flex-shrink: 0; background: #e6f9f4; color: var(--green);
-    font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
-    white-space: nowrap;
+    flex-shrink: 0; background: linear-gradient(90deg, #00b894, #55efc4);
+    color: #fff; font-size: 0.75rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(0, 184, 148, 0.35); white-space: nowrap;
   }
   .btn-note, .btn-shop {
     background: none; color: var(--muted); font-size: 1.05rem;
-    padding: 4px 8px; border-radius: 8px;
+    padding: 4px 8px; border-radius: 8px; transition: background 0.15s, color 0.15s, transform 0.15s;
   }
-  .btn-note:hover, .btn-shop:hover { color: var(--accent); background: var(--accent-soft); }
+  .btn-note:hover, .btn-shop:hover {
+    color: var(--accent); background: #ede9ff; transform: scale(1.12);
+  }
   li.has-note .btn-note, li.has-price .btn-shop { color: var(--accent); }
-  .btn-delete { background: none; color: var(--muted); font-size: 1.15rem; padding: 4px 8px; border-radius: 8px; }
+  .btn-delete {
+    background: none; color: var(--muted); font-size: 1.15rem;
+    padding: 4px 8px; border-radius: 8px; transition: background 0.15s, color 0.15s;
+  }
   .btn-delete:hover { color: var(--danger); background: #fdecea; }
   .note-area, .price-area { display: none; }
   li.show-note .note-area { display: block; }
@@ -92,11 +125,11 @@
   .note-area { padding: 10px 0 2px 34px; }
   textarea.note {
     width: 100%; min-height: 70px; resize: vertical;
-    padding: 10px 12px; border: 2px solid #e6e9f2; border-radius: 10px;
+    padding: 10px 12px; border: 2px solid #e8e5f8; border-radius: 12px;
     font: inherit; font-size: 0.9rem; color: var(--text);
-    background: #fbfcfe; outline: none; transition: border-color 0.2s;
+    background: #fff; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
   }
-  textarea.note:focus { border-color: var(--accent); background: #fff; }
+  textarea.note:focus { border-color: var(--accent); box-shadow: 0 0 0 4px #ede9ff; }
   .note-preview {
     display: none; margin: 6px 0 0 34px;
     font-size: 0.8rem; color: var(--muted);
@@ -105,38 +138,45 @@
   li.has-note:not(.show-note) .note-preview { display: block; }
   .price-area {
     margin: 10px 0 2px 34px;
-    background: #fafbfe; border: 1px solid #eef0f5; border-radius: 12px; padding: 12px;
+    background: linear-gradient(180deg, #f6f4ff, #fbfafe);
+    border: 1px solid var(--border); border-radius: 14px; padding: 12px;
   }
   .price-area-title {
-    font-size: 0.8rem; font-weight: 700; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px;
+    font-size: 0.78rem; font-weight: 700; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
   }
   .offer {
-    background: #fff; border: 1px solid #e6e9f2; border-radius: 10px;
+    background: #fff; border: 1px solid #e8e5f8; border-radius: 12px;
     padding: 10px; margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(76, 56, 176, 0.06);
   }
-  .offer-fields { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .offer-fields { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
   .offer input {
-    padding: 8px 10px; border: 2px solid #e6e9f2; border-radius: 8px;
-    font-size: 0.85rem; outline: none; transition: border-color 0.2s; min-width: 0;
+    padding: 8px 10px; border: 2px solid #e8e5f8; border-radius: 10px;
+    font-size: 0.85rem; outline: none; min-width: 0; background: #fbfbfe;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .offer input:focus { border-color: var(--accent); }
+  .offer input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px #ede9ff; background: #fff; }
   .offer .shop { flex: 2 1 130px; }
   .offer .url { flex: 3 1 160px; }
-  .offer .price, .offer .offr { flex: 1 1 85px; text-align: right; }
-  .offer-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .offer .price, .offer .disc { flex: 1 1 80px; text-align: right; }
+  .offer-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .offer-eff { font-size: 0.82rem; color: var(--muted); }
   .offer-eff .eff { color: var(--green); font-weight: 700; }
   .offer-eff s { color: var(--done); }
+  .offer-eff .pct {
+    background: #ffe9e3; color: var(--danger); font-weight: 700;
+    font-size: 0.72rem; padding: 2px 7px; border-radius: 999px; margin-left: 4px;
+  }
   .btn-offer-del {
     background: none; color: var(--muted); font-size: 0.9rem; padding: 2px 8px; border-radius: 6px;
   }
   .btn-offer-del:hover { color: var(--danger); background: #fdecea; }
   .btn-offer-add {
     background: none; color: var(--accent); font-size: 0.85rem;
-    padding: 6px 10px; border: 2px dashed var(--accent-soft); width: 100%;
+    padding: 8px 10px; border: 2px dashed #d9d2fb; width: 100%;
   }
-  .btn-offer-add:hover { background: var(--accent-soft); }
+  .btn-offer-add:hover { background: #ede9ff; border-color: var(--accent2); }
   .offer-link {
     font-size: 0.8rem; color: var(--accent); text-decoration: none; font-weight: 600;
   }
@@ -145,24 +185,26 @@
   .actions-row { display: flex; justify-content: flex-end; margin-top: 10px; }
   .btn-clear { background: none; color: var(--muted); font-size: 0.85rem; padding: 6px 10px; }
   .btn-clear:hover { color: var(--danger); }
-  .total-card {
-    display: flex; flex-direction: column; gap: 4px;
-  }
+  .total-card { display: flex; flex-direction: column; gap: 4px; }
   .total-row {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 1.05rem; font-weight: 700;
   }
-  .total-row .val { color: var(--green); }
+  .total-row .val {
+    background: linear-gradient(90deg, #00b894, #55efc4);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    font-size: 1.3rem;
+  }
   .total-hint { font-size: 0.8rem; color: var(--muted); }
   .total-savings { font-size: 0.82rem; color: var(--accent); font-weight: 600; }
-  footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 10px; }
+  footer { text-align: center; color: rgba(255, 255, 255, 0.8); font-size: 0.8rem; margin-top: 10px; }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
     <h1>✅ Meine Checkliste</h1>
-    <p class="subtitle">Pläne eintragen, abhaken, Notizen schreiben, Preise und Angebote vergleichen – alles wird automatisch gespeichert.</p>
+    <p class="subtitle">Pläne, Notizen und Angebote mit Rabatt in % – alles wird automatisch gespeichert.</p>
   </header>
 
   <section class="card">
@@ -209,12 +251,22 @@
   const totalSavings = document.getElementById("totalSavings");
 
   let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
-    .map(item => ({ note: "", noteOpen: false, offers: [], ...item,
-      offers: (item.offers || []).map(o => ({ shop: "", url: "", price: "", offr: "", ...o })) }));
+    .map(item => ({ note: "", noteOpen: false, offers: [], offersOpen: false, ...item,
+      offers: (item.offers || []).map(o => {
+        const base = { shop: "", url: "", price: "", disc: "", ...o };
+        if ((base.disc === "" || base.disc == null) && base.offr != null) {
+          const p = parseFloat(base.price), q = parseFloat(base.offr);
+          if (isFinite(p) && p > 0 && isFinite(q) && q >= 0 && q <= p) {
+            base.disc = Math.round(((p - q) / p) * 100);
+          }
+        }
+        delete base.offr;
+        return base;
+      }) }));
 
   function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
 
-  function parsePrice(v) {
+  function parseNum(v) {
     const n = parseFloat(String(v ?? "").replace(",", ".").replace(/[^\d.]/g, ""));
     return isFinite(n) && n >= 0 ? n : null;
   }
@@ -222,10 +274,12 @@
   function fmt(n) { return n.toFixed(2).replace(".", ",") + " €"; }
 
   function effective(offer) {
-    const offr = parsePrice(offer.offr);
-    if (offr !== null) return { eff: offr, base: parsePrice(offer.price) };
-    const price = parsePrice(offer.price);
-    return price !== null ? { eff: price, base: null } : null;
+    const price = parseNum(offer.price);
+    if (price === null) return null;
+    let disc = parseNum(offer.disc);
+    if (disc === null) disc = 0;
+    disc = Math.min(100, disc);
+    return { eff: price * (1 - disc / 100), base: price, disc };
   }
 
   function bestOf(item) {
@@ -242,13 +296,13 @@
   function updateTotals() {
     const priced = items.map(bestOf).filter(Boolean);
     const sum = priced.reduce((a, b) => a + b.eff, 0);
-    const baseSum = priced.reduce((a, b) => a + (b.base ?? b.eff), 0);
+    const baseSum = priced.reduce((a, b) => a + b.base, 0);
     totalCard.style.display = priced.length ? "flex" : "none";
     totalVal.textContent = fmt(sum);
     totalHint.textContent = `${priced.length} von ${items.length} Positionen eingerechnet (jeweils das günstigste Angebot)`;
     const savings = baseSum - sum;
     totalSavings.textContent = savings > 0.004
-      ? `Du sparst ${fmt(savings)} durch die Angebote 🎉` : "";
+      ? `Du sparst ${fmt(savings)} durch die Rabatte 🎉` : "";
   }
 
   function updateItemMeta(li, item) {
@@ -374,8 +428,8 @@
         const shopIn = mkInput("shop", "Anbieter (z. B. Amazon)", "shop");
         const urlIn = mkInput("url", "Website (z. B. amazon.de/dp/…)", "url");
         const priceIn = mkInput("price", "Preis €", "price");
-        const offrIn = mkInput("offr", "Angebot €", "offr");
-        fields.append(shopIn, urlIn, priceIn, offrIn);
+        const discIn = mkInput("disc", "Rabatt %", "disc");
+        fields.append(shopIn, urlIn, priceIn, discIn);
 
         const foot = document.createElement("div");
         foot.className = "offer-foot";
@@ -388,7 +442,7 @@
           const e = effective(items[index].offers[oIndex]);
           if (!e) { effSpan.textContent = "Preis eingeben …"; return; }
           effSpan.append("Preis mit Angebot: ");
-          if (e.base !== null && e.base > e.eff) {
+          if (e.disc > 0) {
             const s = document.createElement("s");
             s.textContent = fmt(e.base) + " ";
             effSpan.append(s);
@@ -397,6 +451,12 @@
           b.className = "eff";
           b.textContent = fmt(e.eff);
           effSpan.append(b);
+          if (e.disc > 0) {
+            const pct = document.createElement("span");
+            pct.className = "pct";
+            pct.textContent = "−" + (Number.isInteger(e.disc) ? e.disc : e.disc.toFixed(1).replace(".", ",")) + " %";
+            effSpan.append(pct);
+          }
         };
 
         const link = document.createElement("a");
@@ -430,7 +490,7 @@
       addOffer.className = "btn-offer-add";
       addOffer.textContent = "+ Angebot hinzufügen";
       addOffer.addEventListener("click", () => {
-        items[index].offers.push({ shop: "", url: "", price: "", offr: "" });
+        items[index].offers.push({ shop: "", url: "", price: "", disc: "" });
         items[index].offersOpen = true;
         save(); render();
         const inputs = list.children[index].querySelectorAll(".offer:last-of-type input");
